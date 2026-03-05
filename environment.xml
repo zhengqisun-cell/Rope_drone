@@ -1,0 +1,131 @@
+<mujoco model="environment">
+  <asset>
+    <material name="tile_light" rgba="0.92 0.92 0.92 1" reflectance="0.15"/>
+    <material name="tile_dark" rgba="0.12 0.12 0.12 1" reflectance="0.15"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0 0 8" dir="0 0 -1" directional="true"
+           diffuse="1 1 1" specular="0.35 0.35 0.35"/>
+    <light name="fill_left" pos="-4 3 4" diffuse="0.7 0.7 0.7" specular="0.15 0.15 0.15"/>
+    <light name="fill_right" pos="4 -3 4" diffuse="0.7 0.7 0.7" specular="0.15 0.15 0.15"/>
+    <body name="env_cylinder_body" pos="0 2.0 0.6">
+      <freejoint name="env_cylinder_free"/>
+      <geom name="env_cylinder" type="cylinder" pos="0 0 0"
+            size="0.25 0.6" density="900" rgba="0.58 0.58 0.65 1"
+            friction="0.04 0.001 0.0005" condim="4"
+            solref="0.025 1.8" solimp="0.97 0.998 0.001"
+            contype="2" conaffinity="1"/>
+      <geom name="env_cylinder_lip_top" type="cylinder" pos="0 0 0.50"
+            size="0.31 0.03" density="900" rgba="0.58 0.58 0.65 1"
+            friction="0.04 0.001 0.0005" condim="4"
+            solref="0.025 1.8" solimp="0.97 0.998 0.001"
+            contype="2" conaffinity="1"/>
+      <geom name="env_cylinder_lip_bottom" type="cylinder" pos="0 0 -0.50"
+            size="0.31 0.03" density="900" rgba="0.58 0.58 0.65 1"
+            friction="0.04 0.001 0.0005" condim="4"
+            solref="0.025 1.8" solimp="0.97 0.998 0.001"
+            contype="2" conaffinity="1"/>
+    </body>
+    <geom name="tile_0_0" type="box" pos="-4.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_1" type="box" pos="-3.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_2" type="box" pos="-2.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_3" type="box" pos="-1.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_4" type="box" pos="-0.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_5" type="box" pos="0.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_6" type="box" pos="1.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_7" type="box" pos="2.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_8" type="box" pos="3.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_0_9" type="box" pos="4.5 -4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_0" type="box" pos="-4.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_1" type="box" pos="-3.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_2" type="box" pos="-2.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_3" type="box" pos="-1.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_4" type="box" pos="-0.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_5" type="box" pos="0.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_6" type="box" pos="1.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_7" type="box" pos="2.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_8" type="box" pos="3.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_1_9" type="box" pos="4.5 -3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_0" type="box" pos="-4.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_1" type="box" pos="-3.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_2" type="box" pos="-2.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_3" type="box" pos="-1.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_4" type="box" pos="-0.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_5" type="box" pos="0.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_6" type="box" pos="1.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_7" type="box" pos="2.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_8" type="box" pos="3.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_2_9" type="box" pos="4.5 -2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_0" type="box" pos="-4.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_1" type="box" pos="-3.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_2" type="box" pos="-2.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_3" type="box" pos="-1.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_4" type="box" pos="-0.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_5" type="box" pos="0.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_6" type="box" pos="1.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_7" type="box" pos="2.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_8" type="box" pos="3.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_3_9" type="box" pos="4.5 -1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_0" type="box" pos="-4.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_1" type="box" pos="-3.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_2" type="box" pos="-2.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_3" type="box" pos="-1.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_4" type="box" pos="-0.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_5" type="box" pos="0.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_6" type="box" pos="1.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_7" type="box" pos="2.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_8" type="box" pos="3.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_4_9" type="box" pos="4.5 -0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_0" type="box" pos="-4.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_1" type="box" pos="-3.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_2" type="box" pos="-2.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_3" type="box" pos="-1.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_4" type="box" pos="-0.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_5" type="box" pos="0.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_6" type="box" pos="1.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_7" type="box" pos="2.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_8" type="box" pos="3.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_5_9" type="box" pos="4.5 0.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_0" type="box" pos="-4.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_1" type="box" pos="-3.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_2" type="box" pos="-2.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_3" type="box" pos="-1.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_4" type="box" pos="-0.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_5" type="box" pos="0.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_6" type="box" pos="1.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_7" type="box" pos="2.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_8" type="box" pos="3.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_6_9" type="box" pos="4.5 1.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_0" type="box" pos="-4.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_1" type="box" pos="-3.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_2" type="box" pos="-2.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_3" type="box" pos="-1.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_4" type="box" pos="-0.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_5" type="box" pos="0.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_6" type="box" pos="1.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_7" type="box" pos="2.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_8" type="box" pos="3.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_7_9" type="box" pos="4.5 2.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_0" type="box" pos="-4.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_1" type="box" pos="-3.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_2" type="box" pos="-2.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_3" type="box" pos="-1.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_4" type="box" pos="-0.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_5" type="box" pos="0.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_6" type="box" pos="1.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_7" type="box" pos="2.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_8" type="box" pos="3.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_8_9" type="box" pos="4.5 3.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_0" type="box" pos="-4.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_1" type="box" pos="-3.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_2" type="box" pos="-2.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_3" type="box" pos="-1.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_4" type="box" pos="-0.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_5" type="box" pos="0.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_6" type="box" pos="1.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_7" type="box" pos="2.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_8" type="box" pos="3.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_dark" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+    <geom name="tile_9_9" type="box" pos="4.5 4.5 -0.02" size="0.5 0.5 0.02" material="tile_light" friction="1.1 0.04 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002"/>
+  </worldbody>
+</mujoco>

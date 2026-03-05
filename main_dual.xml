@@ -1,0 +1,1386 @@
+<mujoco model="robot_main">
+  <compiler angle="degree" coordinate="local" />
+  <option gravity="0 0 0" timestep="0.001" integrator="implicitfast" iterations="120" ls_iterations="30" />
+
+  <include file="environment.xml" />
+  <include file="object.xml" />
+
+  <default>
+    <geom friction="0.9 0.05 0.02" />
+  </default>
+
+  <worldbody>
+    <body name="drone_0" mocap="true" pos="-3.000 0.000 0.600">
+      <site name="drone_ctrl_0" pos="0 0 0" size="0.008" rgba="0 0 0 0" />
+    </body>
+    <body name="drone_1" mocap="true" pos="-1.000 0.000 0.600">
+      <site name="drone_ctrl_1" pos="0 0 0" size="0.008" rgba="0 0 0 0" />
+    </body>
+    <body name="drone_2" mocap="true" pos="1.000 0.000 0.600">
+      <site name="drone_ctrl_2" pos="0 0 0" size="0.008" rgba="0 0 0 0" />
+    </body>
+    <body name="drone_3" mocap="true" pos="3.000 0.000 0.600">
+      <site name="drone_ctrl_3" pos="0 0 0" size="0.008" rgba="0 0 0 0" />
+    </body>
+    <body name="drone_phy_0" pos="-3.000 0.000 0.600">
+      <freejoint />
+      <geom name="drone_geom_0" type="sphere" size="0.06" rgba="0.25 0.55 0.95 1" contype="4" conaffinity="6" friction="0.9 0.03 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002" />
+      <site name="drone_hook_0" pos="0 0 0" size="0.015" />
+    </body>
+    <body name="drone_phy_1" pos="-1.000 0.000 0.600">
+      <freejoint />
+      <geom name="drone_geom_1" type="sphere" size="0.06" rgba="0.95 0.55 0.25 1" contype="4" conaffinity="6" friction="0.9 0.03 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002" />
+      <site name="drone_hook_1" pos="0 0 0" size="0.015" />
+    </body>
+    <body name="drone_phy_2" pos="1.000 0.000 0.600">
+      <freejoint />
+      <geom name="drone_geom_2" type="sphere" size="0.06" rgba="0.25 0.55 0.95 1" contype="4" conaffinity="6" friction="0.9 0.03 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002" />
+      <site name="drone_hook_2" pos="0 0 0" size="0.015" />
+    </body>
+    <body name="drone_phy_3" pos="3.000 0.000 0.600">
+      <freejoint />
+      <geom name="drone_geom_3" type="sphere" size="0.06" rgba="0.95 0.55 0.25 1" contype="4" conaffinity="6" friction="0.9 0.03 0.01" solref="0.03 1.2" solimp="0.96 0.995 0.002" />
+      <site name="drone_hook_3" pos="0 0 0" size="0.015" />
+    </body>
+    <body name="rope_0" pos="-2.975 0.000 0.600">
+      <freejoint name="rope_free_0" />
+      <geom name="rope_geom_0" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_0" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_0" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_1" pos="-2.925 0.000 0.600">
+      <freejoint name="rope_free_1" />
+      <geom name="rope_geom_1" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_1" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_1" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_2" pos="-2.875 0.000 0.600">
+      <freejoint name="rope_free_2" />
+      <geom name="rope_geom_2" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_2" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_2" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_3" pos="-2.825 0.000 0.600">
+      <freejoint name="rope_free_3" />
+      <geom name="rope_geom_3" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_3" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_3" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_4" pos="-2.775 0.000 0.600">
+      <freejoint name="rope_free_4" />
+      <geom name="rope_geom_4" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_4" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_4" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_5" pos="-2.725 0.000 0.600">
+      <freejoint name="rope_free_5" />
+      <geom name="rope_geom_5" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_5" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_5" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_6" pos="-2.675 0.000 0.600">
+      <freejoint name="rope_free_6" />
+      <geom name="rope_geom_6" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_6" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_6" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_7" pos="-2.625 0.000 0.600">
+      <freejoint name="rope_free_7" />
+      <geom name="rope_geom_7" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_7" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_7" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_8" pos="-2.575 0.000 0.600">
+      <freejoint name="rope_free_8" />
+      <geom name="rope_geom_8" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_8" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_8" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_9" pos="-2.525 0.000 0.600">
+      <freejoint name="rope_free_9" />
+      <geom name="rope_geom_9" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_9" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_9" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_10" pos="-2.475 0.000 0.600">
+      <freejoint name="rope_free_10" />
+      <geom name="rope_geom_10" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_10" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_10" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_11" pos="-2.425 0.000 0.600">
+      <freejoint name="rope_free_11" />
+      <geom name="rope_geom_11" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_11" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_11" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_12" pos="-2.375 0.000 0.600">
+      <freejoint name="rope_free_12" />
+      <geom name="rope_geom_12" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_12" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_12" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_13" pos="-2.325 0.000 0.600">
+      <freejoint name="rope_free_13" />
+      <geom name="rope_geom_13" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_13" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_13" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_14" pos="-2.275 0.000 0.600">
+      <freejoint name="rope_free_14" />
+      <geom name="rope_geom_14" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_14" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_14" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_15" pos="-2.225 0.000 0.600">
+      <freejoint name="rope_free_15" />
+      <geom name="rope_geom_15" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_15" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_15" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_16" pos="-2.175 0.000 0.600">
+      <freejoint name="rope_free_16" />
+      <geom name="rope_geom_16" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_16" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_16" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_17" pos="-2.125 0.000 0.600">
+      <freejoint name="rope_free_17" />
+      <geom name="rope_geom_17" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_17" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_17" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_18" pos="-2.075 0.000 0.600">
+      <freejoint name="rope_free_18" />
+      <geom name="rope_geom_18" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_18" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_18" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_19" pos="-2.025 0.000 0.600">
+      <freejoint name="rope_free_19" />
+      <geom name="rope_geom_19" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_19" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_19" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_20" pos="-1.975 0.000 0.600">
+      <freejoint name="rope_free_20" />
+      <geom name="rope_geom_20" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_20" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_20" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_21" pos="-1.925 0.000 0.600">
+      <freejoint name="rope_free_21" />
+      <geom name="rope_geom_21" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_21" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_21" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_22" pos="-1.875 0.000 0.600">
+      <freejoint name="rope_free_22" />
+      <geom name="rope_geom_22" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_22" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_22" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_23" pos="-1.825 0.000 0.600">
+      <freejoint name="rope_free_23" />
+      <geom name="rope_geom_23" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_23" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_23" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_24" pos="-1.775 0.000 0.600">
+      <freejoint name="rope_free_24" />
+      <geom name="rope_geom_24" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_24" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_24" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_25" pos="-1.725 0.000 0.600">
+      <freejoint name="rope_free_25" />
+      <geom name="rope_geom_25" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_25" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_25" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_26" pos="-1.675 0.000 0.600">
+      <freejoint name="rope_free_26" />
+      <geom name="rope_geom_26" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_26" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_26" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_27" pos="-1.625 0.000 0.600">
+      <freejoint name="rope_free_27" />
+      <geom name="rope_geom_27" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_27" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_27" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_28" pos="-1.575 0.000 0.600">
+      <freejoint name="rope_free_28" />
+      <geom name="rope_geom_28" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_28" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_28" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_29" pos="-1.525 0.000 0.600">
+      <freejoint name="rope_free_29" />
+      <geom name="rope_geom_29" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_29" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_29" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_30" pos="-1.475 0.000 0.600">
+      <freejoint name="rope_free_30" />
+      <geom name="rope_geom_30" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_30" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_30" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_31" pos="-1.425 0.000 0.600">
+      <freejoint name="rope_free_31" />
+      <geom name="rope_geom_31" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_31" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_31" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_32" pos="-1.375 0.000 0.600">
+      <freejoint name="rope_free_32" />
+      <geom name="rope_geom_32" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_32" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_32" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_33" pos="-1.325 0.000 0.600">
+      <freejoint name="rope_free_33" />
+      <geom name="rope_geom_33" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_33" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_33" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_34" pos="-1.275 0.000 0.600">
+      <freejoint name="rope_free_34" />
+      <geom name="rope_geom_34" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_34" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_34" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_35" pos="-1.225 0.000 0.600">
+      <freejoint name="rope_free_35" />
+      <geom name="rope_geom_35" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_35" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_35" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_36" pos="-1.175 0.000 0.600">
+      <freejoint name="rope_free_36" />
+      <geom name="rope_geom_36" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_36" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_36" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_37" pos="-1.125 0.000 0.600">
+      <freejoint name="rope_free_37" />
+      <geom name="rope_geom_37" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_37" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_37" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_38" pos="-1.075 0.000 0.600">
+      <freejoint name="rope_free_38" />
+      <geom name="rope_geom_38" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_38" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_38" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_39" pos="-1.025 0.000 0.600">
+      <freejoint name="rope_free_39" />
+      <geom name="rope_geom_39" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_39" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_39" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_40" pos="-0.975 0.000 0.600">
+      <freejoint name="rope_free_40" />
+      <geom name="rope_geom_40" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_40" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_40" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_41" pos="-0.925 0.000 0.600">
+      <freejoint name="rope_free_41" />
+      <geom name="rope_geom_41" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_41" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_41" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_42" pos="-0.875 0.000 0.600">
+      <freejoint name="rope_free_42" />
+      <geom name="rope_geom_42" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_42" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_42" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_43" pos="-0.825 0.000 0.600">
+      <freejoint name="rope_free_43" />
+      <geom name="rope_geom_43" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_43" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_43" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_44" pos="-0.775 0.000 0.600">
+      <freejoint name="rope_free_44" />
+      <geom name="rope_geom_44" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_44" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_44" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_45" pos="-0.725 0.000 0.600">
+      <freejoint name="rope_free_45" />
+      <geom name="rope_geom_45" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_45" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_45" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_46" pos="-0.675 0.000 0.600">
+      <freejoint name="rope_free_46" />
+      <geom name="rope_geom_46" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_46" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_46" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_47" pos="-0.625 0.000 0.600">
+      <freejoint name="rope_free_47" />
+      <geom name="rope_geom_47" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_47" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_47" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_48" pos="-0.575 0.000 0.600">
+      <freejoint name="rope_free_48" />
+      <geom name="rope_geom_48" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_48" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_48" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_49" pos="-0.525 0.000 0.600">
+      <freejoint name="rope_free_49" />
+      <geom name="rope_geom_49" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_49" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_49" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_50" pos="-0.475 0.000 0.600">
+      <freejoint name="rope_free_50" />
+      <geom name="rope_geom_50" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_50" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_50" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_51" pos="-0.425 0.000 0.600">
+      <freejoint name="rope_free_51" />
+      <geom name="rope_geom_51" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_51" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_51" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_52" pos="-0.375 0.000 0.600">
+      <freejoint name="rope_free_52" />
+      <geom name="rope_geom_52" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_52" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_52" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_53" pos="-0.325 0.000 0.600">
+      <freejoint name="rope_free_53" />
+      <geom name="rope_geom_53" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_53" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_53" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_54" pos="-0.275 0.000 0.600">
+      <freejoint name="rope_free_54" />
+      <geom name="rope_geom_54" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_54" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_54" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_55" pos="-0.225 0.000 0.600">
+      <freejoint name="rope_free_55" />
+      <geom name="rope_geom_55" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_55" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_55" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_56" pos="-0.175 0.000 0.600">
+      <freejoint name="rope_free_56" />
+      <geom name="rope_geom_56" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_56" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_56" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_57" pos="-0.125 0.000 0.600">
+      <freejoint name="rope_free_57" />
+      <geom name="rope_geom_57" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_57" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_57" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_58" pos="-0.075 0.000 0.600">
+      <freejoint name="rope_free_58" />
+      <geom name="rope_geom_58" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_58" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_58" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_59" pos="-0.025 0.000 0.600">
+      <freejoint name="rope_free_59" />
+      <geom name="rope_geom_59" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_59" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_59" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_60" pos="0.025 0.000 0.600">
+      <freejoint name="rope_free_60" />
+      <geom name="rope_geom_60" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_60" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_60" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_61" pos="0.075 0.000 0.600">
+      <freejoint name="rope_free_61" />
+      <geom name="rope_geom_61" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_61" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_61" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_62" pos="0.125 0.000 0.600">
+      <freejoint name="rope_free_62" />
+      <geom name="rope_geom_62" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_62" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_62" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_63" pos="0.175 0.000 0.600">
+      <freejoint name="rope_free_63" />
+      <geom name="rope_geom_63" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_63" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_63" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_64" pos="0.225 0.000 0.600">
+      <freejoint name="rope_free_64" />
+      <geom name="rope_geom_64" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_64" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_64" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_65" pos="0.275 0.000 0.600">
+      <freejoint name="rope_free_65" />
+      <geom name="rope_geom_65" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_65" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_65" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_66" pos="0.325 0.000 0.600">
+      <freejoint name="rope_free_66" />
+      <geom name="rope_geom_66" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_66" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_66" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_67" pos="0.375 0.000 0.600">
+      <freejoint name="rope_free_67" />
+      <geom name="rope_geom_67" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_67" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_67" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_68" pos="0.425 0.000 0.600">
+      <freejoint name="rope_free_68" />
+      <geom name="rope_geom_68" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_68" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_68" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_69" pos="0.475 0.000 0.600">
+      <freejoint name="rope_free_69" />
+      <geom name="rope_geom_69" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_69" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_69" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_70" pos="0.525 0.000 0.600">
+      <freejoint name="rope_free_70" />
+      <geom name="rope_geom_70" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_70" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_70" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_71" pos="0.575 0.000 0.600">
+      <freejoint name="rope_free_71" />
+      <geom name="rope_geom_71" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_71" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_71" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_72" pos="0.625 0.000 0.600">
+      <freejoint name="rope_free_72" />
+      <geom name="rope_geom_72" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_72" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_72" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_73" pos="0.675 0.000 0.600">
+      <freejoint name="rope_free_73" />
+      <geom name="rope_geom_73" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_73" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_73" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_74" pos="0.725 0.000 0.600">
+      <freejoint name="rope_free_74" />
+      <geom name="rope_geom_74" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_74" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_74" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_75" pos="0.775 0.000 0.600">
+      <freejoint name="rope_free_75" />
+      <geom name="rope_geom_75" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_75" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_75" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_76" pos="0.825 0.000 0.600">
+      <freejoint name="rope_free_76" />
+      <geom name="rope_geom_76" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_76" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_76" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_77" pos="0.875 0.000 0.600">
+      <freejoint name="rope_free_77" />
+      <geom name="rope_geom_77" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_77" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_77" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_78" pos="0.925 0.000 0.600">
+      <freejoint name="rope_free_78" />
+      <geom name="rope_geom_78" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_78" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_78" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_79" pos="0.975 0.000 0.600">
+      <freejoint name="rope_free_79" />
+      <geom name="rope_geom_79" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_79" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_79" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_80" pos="1.025 0.000 0.600">
+      <freejoint name="rope_free_80" />
+      <geom name="rope_geom_80" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_80" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_80" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_81" pos="1.075 0.000 0.600">
+      <freejoint name="rope_free_81" />
+      <geom name="rope_geom_81" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_81" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_81" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_82" pos="1.125 0.000 0.600">
+      <freejoint name="rope_free_82" />
+      <geom name="rope_geom_82" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_82" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_82" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_83" pos="1.175 0.000 0.600">
+      <freejoint name="rope_free_83" />
+      <geom name="rope_geom_83" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_83" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_83" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_84" pos="1.225 0.000 0.600">
+      <freejoint name="rope_free_84" />
+      <geom name="rope_geom_84" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_84" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_84" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_85" pos="1.275 0.000 0.600">
+      <freejoint name="rope_free_85" />
+      <geom name="rope_geom_85" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_85" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_85" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_86" pos="1.325 0.000 0.600">
+      <freejoint name="rope_free_86" />
+      <geom name="rope_geom_86" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_86" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_86" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_87" pos="1.375 0.000 0.600">
+      <freejoint name="rope_free_87" />
+      <geom name="rope_geom_87" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_87" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_87" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_88" pos="1.425 0.000 0.600">
+      <freejoint name="rope_free_88" />
+      <geom name="rope_geom_88" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_88" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_88" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_89" pos="1.475 0.000 0.600">
+      <freejoint name="rope_free_89" />
+      <geom name="rope_geom_89" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_89" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_89" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_90" pos="1.525 0.000 0.600">
+      <freejoint name="rope_free_90" />
+      <geom name="rope_geom_90" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_90" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_90" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_91" pos="1.575 0.000 0.600">
+      <freejoint name="rope_free_91" />
+      <geom name="rope_geom_91" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_91" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_91" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_92" pos="1.625 0.000 0.600">
+      <freejoint name="rope_free_92" />
+      <geom name="rope_geom_92" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_92" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_92" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_93" pos="1.675 0.000 0.600">
+      <freejoint name="rope_free_93" />
+      <geom name="rope_geom_93" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_93" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_93" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_94" pos="1.725 0.000 0.600">
+      <freejoint name="rope_free_94" />
+      <geom name="rope_geom_94" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_94" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_94" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_95" pos="1.775 0.000 0.600">
+      <freejoint name="rope_free_95" />
+      <geom name="rope_geom_95" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_95" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_95" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_96" pos="1.825 0.000 0.600">
+      <freejoint name="rope_free_96" />
+      <geom name="rope_geom_96" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_96" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_96" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_97" pos="1.875 0.000 0.600">
+      <freejoint name="rope_free_97" />
+      <geom name="rope_geom_97" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_97" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_97" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_98" pos="1.925 0.000 0.600">
+      <freejoint name="rope_free_98" />
+      <geom name="rope_geom_98" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_98" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_98" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_99" pos="1.975 0.000 0.600">
+      <freejoint name="rope_free_99" />
+      <geom name="rope_geom_99" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_99" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_99" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_100" pos="2.025 0.000 0.600">
+      <freejoint name="rope_free_100" />
+      <geom name="rope_geom_100" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_100" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_100" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_101" pos="2.075 0.000 0.600">
+      <freejoint name="rope_free_101" />
+      <geom name="rope_geom_101" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_101" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_101" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_102" pos="2.125 0.000 0.600">
+      <freejoint name="rope_free_102" />
+      <geom name="rope_geom_102" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_102" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_102" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_103" pos="2.175 0.000 0.600">
+      <freejoint name="rope_free_103" />
+      <geom name="rope_geom_103" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_103" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_103" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_104" pos="2.225 0.000 0.600">
+      <freejoint name="rope_free_104" />
+      <geom name="rope_geom_104" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_104" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_104" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_105" pos="2.275 0.000 0.600">
+      <freejoint name="rope_free_105" />
+      <geom name="rope_geom_105" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_105" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_105" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_106" pos="2.325 0.000 0.600">
+      <freejoint name="rope_free_106" />
+      <geom name="rope_geom_106" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_106" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_106" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_107" pos="2.375 0.000 0.600">
+      <freejoint name="rope_free_107" />
+      <geom name="rope_geom_107" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_107" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_107" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_108" pos="2.425 0.000 0.600">
+      <freejoint name="rope_free_108" />
+      <geom name="rope_geom_108" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_108" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_108" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_109" pos="2.475 0.000 0.600">
+      <freejoint name="rope_free_109" />
+      <geom name="rope_geom_109" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_109" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_109" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_110" pos="2.525 0.000 0.600">
+      <freejoint name="rope_free_110" />
+      <geom name="rope_geom_110" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_110" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_110" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_111" pos="2.575 0.000 0.600">
+      <freejoint name="rope_free_111" />
+      <geom name="rope_geom_111" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_111" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_111" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_112" pos="2.625 0.000 0.600">
+      <freejoint name="rope_free_112" />
+      <geom name="rope_geom_112" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_112" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_112" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_113" pos="2.675 0.000 0.600">
+      <freejoint name="rope_free_113" />
+      <geom name="rope_geom_113" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_113" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_113" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_114" pos="2.725 0.000 0.600">
+      <freejoint name="rope_free_114" />
+      <geom name="rope_geom_114" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_114" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_114" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_115" pos="2.775 0.000 0.600">
+      <freejoint name="rope_free_115" />
+      <geom name="rope_geom_115" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_115" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_115" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_116" pos="2.825 0.000 0.600">
+      <freejoint name="rope_free_116" />
+      <geom name="rope_geom_116" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_116" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_116" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_117" pos="2.875 0.000 0.600">
+      <freejoint name="rope_free_117" />
+      <geom name="rope_geom_117" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_117" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_117" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_118" pos="2.925 0.000 0.600">
+      <freejoint name="rope_free_118" />
+      <geom name="rope_geom_118" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_118" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_118" pos="0.025 0 0" size="0.01" />
+    </body>
+    <body name="rope_119" pos="2.975 0.000 0.600">
+      <freejoint name="rope_free_119" />
+      <geom name="rope_geom_119" type="capsule" fromto="-0.025 0 0 0.025 0 0" size="0.012" density="550" rgba="0.85 0.45 0.25 1" friction="0.04 0.001 0.0005" condim="4" solref="0.03 1.4" solimp="0.96 0.995 0.002" margin="0.0015" contype="1" conaffinity="2" />
+      <site name="rope_l_119" pos="-0.025 0 0" size="0.01" />
+      <site name="rope_r_119" pos="0.025 0 0" size="0.01" />
+    </body>
+  </worldbody>
+
+  <equality>
+    <weld body1="drone_phy_0" body2="drone_0" solref="0.01 1.0" solimp="0.95 0.99 0.001" />
+    <weld body1="drone_phy_1" body2="drone_1" solref="0.01 1.0" solimp="0.95 0.99 0.001" />
+    <weld body1="drone_phy_2" body2="drone_2" solref="0.01 1.0" solimp="0.95 0.99 0.001" />
+    <weld body1="drone_phy_3" body2="drone_3" solref="0.01 1.0" solimp="0.95 0.99 0.001" />
+  </equality>
+
+  <tendon>
+    <spatial name="rope_link_0_1" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_0" />
+      <site site="rope_l_1" />
+    </spatial>
+    <spatial name="rope_link_1_2" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_1" />
+      <site site="rope_l_2" />
+    </spatial>
+    <spatial name="rope_link_2_3" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_2" />
+      <site site="rope_l_3" />
+    </spatial>
+    <spatial name="rope_link_3_4" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_3" />
+      <site site="rope_l_4" />
+    </spatial>
+    <spatial name="rope_link_4_5" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_4" />
+      <site site="rope_l_5" />
+    </spatial>
+    <spatial name="rope_link_5_6" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_5" />
+      <site site="rope_l_6" />
+    </spatial>
+    <spatial name="rope_link_6_7" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_6" />
+      <site site="rope_l_7" />
+    </spatial>
+    <spatial name="rope_link_7_8" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_7" />
+      <site site="rope_l_8" />
+    </spatial>
+    <spatial name="rope_link_8_9" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_8" />
+      <site site="rope_l_9" />
+    </spatial>
+    <spatial name="rope_link_9_10" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_9" />
+      <site site="rope_l_10" />
+    </spatial>
+    <spatial name="rope_link_10_11" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_10" />
+      <site site="rope_l_11" />
+    </spatial>
+    <spatial name="rope_link_11_12" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_11" />
+      <site site="rope_l_12" />
+    </spatial>
+    <spatial name="rope_link_12_13" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_12" />
+      <site site="rope_l_13" />
+    </spatial>
+    <spatial name="rope_link_13_14" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_13" />
+      <site site="rope_l_14" />
+    </spatial>
+    <spatial name="rope_link_14_15" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_14" />
+      <site site="rope_l_15" />
+    </spatial>
+    <spatial name="rope_link_15_16" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_15" />
+      <site site="rope_l_16" />
+    </spatial>
+    <spatial name="rope_link_16_17" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_16" />
+      <site site="rope_l_17" />
+    </spatial>
+    <spatial name="rope_link_17_18" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_17" />
+      <site site="rope_l_18" />
+    </spatial>
+    <spatial name="rope_link_18_19" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_18" />
+      <site site="rope_l_19" />
+    </spatial>
+    <spatial name="rope_link_19_20" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_19" />
+      <site site="rope_l_20" />
+    </spatial>
+    <spatial name="rope_link_20_21" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_20" />
+      <site site="rope_l_21" />
+    </spatial>
+    <spatial name="rope_link_21_22" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_21" />
+      <site site="rope_l_22" />
+    </spatial>
+    <spatial name="rope_link_22_23" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_22" />
+      <site site="rope_l_23" />
+    </spatial>
+    <spatial name="rope_link_23_24" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_23" />
+      <site site="rope_l_24" />
+    </spatial>
+    <spatial name="rope_link_24_25" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_24" />
+      <site site="rope_l_25" />
+    </spatial>
+    <spatial name="rope_link_25_26" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_25" />
+      <site site="rope_l_26" />
+    </spatial>
+    <spatial name="rope_link_26_27" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_26" />
+      <site site="rope_l_27" />
+    </spatial>
+    <spatial name="rope_link_27_28" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_27" />
+      <site site="rope_l_28" />
+    </spatial>
+    <spatial name="rope_link_28_29" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_28" />
+      <site site="rope_l_29" />
+    </spatial>
+    <spatial name="rope_link_29_30" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_29" />
+      <site site="rope_l_30" />
+    </spatial>
+    <spatial name="rope_link_30_31" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_30" />
+      <site site="rope_l_31" />
+    </spatial>
+    <spatial name="rope_link_31_32" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_31" />
+      <site site="rope_l_32" />
+    </spatial>
+    <spatial name="rope_link_32_33" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_32" />
+      <site site="rope_l_33" />
+    </spatial>
+    <spatial name="rope_link_33_34" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_33" />
+      <site site="rope_l_34" />
+    </spatial>
+    <spatial name="rope_link_34_35" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_34" />
+      <site site="rope_l_35" />
+    </spatial>
+    <spatial name="rope_link_35_36" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_35" />
+      <site site="rope_l_36" />
+    </spatial>
+    <spatial name="rope_link_36_37" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_36" />
+      <site site="rope_l_37" />
+    </spatial>
+    <spatial name="rope_link_37_38" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_37" />
+      <site site="rope_l_38" />
+    </spatial>
+    <spatial name="rope_link_38_39" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_38" />
+      <site site="rope_l_39" />
+    </spatial>
+    <spatial name="rope_link_39_40" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_39" />
+      <site site="rope_l_40" />
+    </spatial>
+    <spatial name="rope_link_40_41" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_40" />
+      <site site="rope_l_41" />
+    </spatial>
+    <spatial name="rope_link_41_42" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_41" />
+      <site site="rope_l_42" />
+    </spatial>
+    <spatial name="rope_link_42_43" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_42" />
+      <site site="rope_l_43" />
+    </spatial>
+    <spatial name="rope_link_43_44" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_43" />
+      <site site="rope_l_44" />
+    </spatial>
+    <spatial name="rope_link_44_45" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_44" />
+      <site site="rope_l_45" />
+    </spatial>
+    <spatial name="rope_link_45_46" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_45" />
+      <site site="rope_l_46" />
+    </spatial>
+    <spatial name="rope_link_46_47" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_46" />
+      <site site="rope_l_47" />
+    </spatial>
+    <spatial name="rope_link_47_48" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_47" />
+      <site site="rope_l_48" />
+    </spatial>
+    <spatial name="rope_link_48_49" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_48" />
+      <site site="rope_l_49" />
+    </spatial>
+    <spatial name="rope_link_49_50" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_49" />
+      <site site="rope_l_50" />
+    </spatial>
+    <spatial name="rope_link_50_51" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_50" />
+      <site site="rope_l_51" />
+    </spatial>
+    <spatial name="rope_link_51_52" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_51" />
+      <site site="rope_l_52" />
+    </spatial>
+    <spatial name="rope_link_52_53" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_52" />
+      <site site="rope_l_53" />
+    </spatial>
+    <spatial name="rope_link_53_54" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_53" />
+      <site site="rope_l_54" />
+    </spatial>
+    <spatial name="rope_link_54_55" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_54" />
+      <site site="rope_l_55" />
+    </spatial>
+    <spatial name="rope_link_55_56" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_55" />
+      <site site="rope_l_56" />
+    </spatial>
+    <spatial name="rope_link_56_57" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_56" />
+      <site site="rope_l_57" />
+    </spatial>
+    <spatial name="rope_link_57_58" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_57" />
+      <site site="rope_l_58" />
+    </spatial>
+    <spatial name="rope_link_58_59" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_58" />
+      <site site="rope_l_59" />
+    </spatial>
+    <spatial name="rope_link_60_61" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_60" />
+      <site site="rope_l_61" />
+    </spatial>
+    <spatial name="rope_link_61_62" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_61" />
+      <site site="rope_l_62" />
+    </spatial>
+    <spatial name="rope_link_62_63" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_62" />
+      <site site="rope_l_63" />
+    </spatial>
+    <spatial name="rope_link_63_64" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_63" />
+      <site site="rope_l_64" />
+    </spatial>
+    <spatial name="rope_link_64_65" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_64" />
+      <site site="rope_l_65" />
+    </spatial>
+    <spatial name="rope_link_65_66" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_65" />
+      <site site="rope_l_66" />
+    </spatial>
+    <spatial name="rope_link_66_67" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_66" />
+      <site site="rope_l_67" />
+    </spatial>
+    <spatial name="rope_link_67_68" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_67" />
+      <site site="rope_l_68" />
+    </spatial>
+    <spatial name="rope_link_68_69" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_68" />
+      <site site="rope_l_69" />
+    </spatial>
+    <spatial name="rope_link_69_70" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_69" />
+      <site site="rope_l_70" />
+    </spatial>
+    <spatial name="rope_link_70_71" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_70" />
+      <site site="rope_l_71" />
+    </spatial>
+    <spatial name="rope_link_71_72" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_71" />
+      <site site="rope_l_72" />
+    </spatial>
+    <spatial name="rope_link_72_73" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_72" />
+      <site site="rope_l_73" />
+    </spatial>
+    <spatial name="rope_link_73_74" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_73" />
+      <site site="rope_l_74" />
+    </spatial>
+    <spatial name="rope_link_74_75" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_74" />
+      <site site="rope_l_75" />
+    </spatial>
+    <spatial name="rope_link_75_76" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_75" />
+      <site site="rope_l_76" />
+    </spatial>
+    <spatial name="rope_link_76_77" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_76" />
+      <site site="rope_l_77" />
+    </spatial>
+    <spatial name="rope_link_77_78" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_77" />
+      <site site="rope_l_78" />
+    </spatial>
+    <spatial name="rope_link_78_79" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_78" />
+      <site site="rope_l_79" />
+    </spatial>
+    <spatial name="rope_link_79_80" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_79" />
+      <site site="rope_l_80" />
+    </spatial>
+    <spatial name="rope_link_80_81" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_80" />
+      <site site="rope_l_81" />
+    </spatial>
+    <spatial name="rope_link_81_82" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_81" />
+      <site site="rope_l_82" />
+    </spatial>
+    <spatial name="rope_link_82_83" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_82" />
+      <site site="rope_l_83" />
+    </spatial>
+    <spatial name="rope_link_83_84" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_83" />
+      <site site="rope_l_84" />
+    </spatial>
+    <spatial name="rope_link_84_85" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_84" />
+      <site site="rope_l_85" />
+    </spatial>
+    <spatial name="rope_link_85_86" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_85" />
+      <site site="rope_l_86" />
+    </spatial>
+    <spatial name="rope_link_86_87" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_86" />
+      <site site="rope_l_87" />
+    </spatial>
+    <spatial name="rope_link_87_88" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_87" />
+      <site site="rope_l_88" />
+    </spatial>
+    <spatial name="rope_link_88_89" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_88" />
+      <site site="rope_l_89" />
+    </spatial>
+    <spatial name="rope_link_89_90" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_89" />
+      <site site="rope_l_90" />
+    </spatial>
+    <spatial name="rope_link_90_91" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_90" />
+      <site site="rope_l_91" />
+    </spatial>
+    <spatial name="rope_link_91_92" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_91" />
+      <site site="rope_l_92" />
+    </spatial>
+    <spatial name="rope_link_92_93" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_92" />
+      <site site="rope_l_93" />
+    </spatial>
+    <spatial name="rope_link_93_94" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_93" />
+      <site site="rope_l_94" />
+    </spatial>
+    <spatial name="rope_link_94_95" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_94" />
+      <site site="rope_l_95" />
+    </spatial>
+    <spatial name="rope_link_95_96" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_95" />
+      <site site="rope_l_96" />
+    </spatial>
+    <spatial name="rope_link_96_97" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_96" />
+      <site site="rope_l_97" />
+    </spatial>
+    <spatial name="rope_link_97_98" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_97" />
+      <site site="rope_l_98" />
+    </spatial>
+    <spatial name="rope_link_98_99" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_98" />
+      <site site="rope_l_99" />
+    </spatial>
+    <spatial name="rope_link_99_100" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_99" />
+      <site site="rope_l_100" />
+    </spatial>
+    <spatial name="rope_link_100_101" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_100" />
+      <site site="rope_l_101" />
+    </spatial>
+    <spatial name="rope_link_101_102" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_101" />
+      <site site="rope_l_102" />
+    </spatial>
+    <spatial name="rope_link_102_103" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_102" />
+      <site site="rope_l_103" />
+    </spatial>
+    <spatial name="rope_link_103_104" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_103" />
+      <site site="rope_l_104" />
+    </spatial>
+    <spatial name="rope_link_104_105" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_104" />
+      <site site="rope_l_105" />
+    </spatial>
+    <spatial name="rope_link_105_106" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_105" />
+      <site site="rope_l_106" />
+    </spatial>
+    <spatial name="rope_link_106_107" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_106" />
+      <site site="rope_l_107" />
+    </spatial>
+    <spatial name="rope_link_107_108" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_107" />
+      <site site="rope_l_108" />
+    </spatial>
+    <spatial name="rope_link_108_109" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_108" />
+      <site site="rope_l_109" />
+    </spatial>
+    <spatial name="rope_link_109_110" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_109" />
+      <site site="rope_l_110" />
+    </spatial>
+    <spatial name="rope_link_110_111" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_110" />
+      <site site="rope_l_111" />
+    </spatial>
+    <spatial name="rope_link_111_112" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_111" />
+      <site site="rope_l_112" />
+    </spatial>
+    <spatial name="rope_link_112_113" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_112" />
+      <site site="rope_l_113" />
+    </spatial>
+    <spatial name="rope_link_113_114" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_113" />
+      <site site="rope_l_114" />
+    </spatial>
+    <spatial name="rope_link_114_115" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_114" />
+      <site site="rope_l_115" />
+    </spatial>
+    <spatial name="rope_link_115_116" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_115" />
+      <site site="rope_l_116" />
+    </spatial>
+    <spatial name="rope_link_116_117" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_116" />
+      <site site="rope_l_117" />
+    </spatial>
+    <spatial name="rope_link_117_118" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_117" />
+      <site site="rope_l_118" />
+    </spatial>
+    <spatial name="rope_link_118_119" stiffness="70" damping="6" springlength="0">
+      <site site="rope_r_118" />
+      <site site="rope_l_119" />
+    </spatial>
+    <spatial name="drone_anchor_0" stiffness="180" damping="8" springlength="0">
+      <site site="drone_hook_0" />
+      <site site="rope_l_0" />
+    </spatial>
+    <spatial name="drone_anchor_1" stiffness="180" damping="8" springlength="0">
+      <site site="drone_hook_1" />
+      <site site="rope_r_59" />
+    </spatial>
+    <spatial name="drone_anchor_2" stiffness="180" damping="8" springlength="0">
+      <site site="drone_hook_2" />
+      <site site="rope_l_60" />
+    </spatial>
+    <spatial name="drone_anchor_3" stiffness="180" damping="8" springlength="0">
+      <site site="drone_hook_3" />
+      <site site="rope_r_119" />
+    </spatial>
+  </tendon>
+
+  <contact>
+    <exclude body1="rope_0" body2="rope_1" />
+    <exclude body1="rope_1" body2="rope_2" />
+    <exclude body1="rope_2" body2="rope_3" />
+    <exclude body1="rope_3" body2="rope_4" />
+    <exclude body1="rope_4" body2="rope_5" />
+    <exclude body1="rope_5" body2="rope_6" />
+    <exclude body1="rope_6" body2="rope_7" />
+    <exclude body1="rope_7" body2="rope_8" />
+    <exclude body1="rope_8" body2="rope_9" />
+    <exclude body1="rope_9" body2="rope_10" />
+    <exclude body1="rope_10" body2="rope_11" />
+    <exclude body1="rope_11" body2="rope_12" />
+    <exclude body1="rope_12" body2="rope_13" />
+    <exclude body1="rope_13" body2="rope_14" />
+    <exclude body1="rope_14" body2="rope_15" />
+    <exclude body1="rope_15" body2="rope_16" />
+    <exclude body1="rope_16" body2="rope_17" />
+    <exclude body1="rope_17" body2="rope_18" />
+    <exclude body1="rope_18" body2="rope_19" />
+    <exclude body1="rope_19" body2="rope_20" />
+    <exclude body1="rope_20" body2="rope_21" />
+    <exclude body1="rope_21" body2="rope_22" />
+    <exclude body1="rope_22" body2="rope_23" />
+    <exclude body1="rope_23" body2="rope_24" />
+    <exclude body1="rope_24" body2="rope_25" />
+    <exclude body1="rope_25" body2="rope_26" />
+    <exclude body1="rope_26" body2="rope_27" />
+    <exclude body1="rope_27" body2="rope_28" />
+    <exclude body1="rope_28" body2="rope_29" />
+    <exclude body1="rope_29" body2="rope_30" />
+    <exclude body1="rope_30" body2="rope_31" />
+    <exclude body1="rope_31" body2="rope_32" />
+    <exclude body1="rope_32" body2="rope_33" />
+    <exclude body1="rope_33" body2="rope_34" />
+    <exclude body1="rope_34" body2="rope_35" />
+    <exclude body1="rope_35" body2="rope_36" />
+    <exclude body1="rope_36" body2="rope_37" />
+    <exclude body1="rope_37" body2="rope_38" />
+    <exclude body1="rope_38" body2="rope_39" />
+    <exclude body1="rope_39" body2="rope_40" />
+    <exclude body1="rope_40" body2="rope_41" />
+    <exclude body1="rope_41" body2="rope_42" />
+    <exclude body1="rope_42" body2="rope_43" />
+    <exclude body1="rope_43" body2="rope_44" />
+    <exclude body1="rope_44" body2="rope_45" />
+    <exclude body1="rope_45" body2="rope_46" />
+    <exclude body1="rope_46" body2="rope_47" />
+    <exclude body1="rope_47" body2="rope_48" />
+    <exclude body1="rope_48" body2="rope_49" />
+    <exclude body1="rope_49" body2="rope_50" />
+    <exclude body1="rope_50" body2="rope_51" />
+    <exclude body1="rope_51" body2="rope_52" />
+    <exclude body1="rope_52" body2="rope_53" />
+    <exclude body1="rope_53" body2="rope_54" />
+    <exclude body1="rope_54" body2="rope_55" />
+    <exclude body1="rope_55" body2="rope_56" />
+    <exclude body1="rope_56" body2="rope_57" />
+    <exclude body1="rope_57" body2="rope_58" />
+    <exclude body1="rope_58" body2="rope_59" />
+    <exclude body1="rope_59" body2="rope_60" />
+    <exclude body1="rope_60" body2="rope_61" />
+    <exclude body1="rope_61" body2="rope_62" />
+    <exclude body1="rope_62" body2="rope_63" />
+    <exclude body1="rope_63" body2="rope_64" />
+    <exclude body1="rope_64" body2="rope_65" />
+    <exclude body1="rope_65" body2="rope_66" />
+    <exclude body1="rope_66" body2="rope_67" />
+    <exclude body1="rope_67" body2="rope_68" />
+    <exclude body1="rope_68" body2="rope_69" />
+    <exclude body1="rope_69" body2="rope_70" />
+    <exclude body1="rope_70" body2="rope_71" />
+    <exclude body1="rope_71" body2="rope_72" />
+    <exclude body1="rope_72" body2="rope_73" />
+    <exclude body1="rope_73" body2="rope_74" />
+    <exclude body1="rope_74" body2="rope_75" />
+    <exclude body1="rope_75" body2="rope_76" />
+    <exclude body1="rope_76" body2="rope_77" />
+    <exclude body1="rope_77" body2="rope_78" />
+    <exclude body1="rope_78" body2="rope_79" />
+    <exclude body1="rope_79" body2="rope_80" />
+    <exclude body1="rope_80" body2="rope_81" />
+    <exclude body1="rope_81" body2="rope_82" />
+    <exclude body1="rope_82" body2="rope_83" />
+    <exclude body1="rope_83" body2="rope_84" />
+    <exclude body1="rope_84" body2="rope_85" />
+    <exclude body1="rope_85" body2="rope_86" />
+    <exclude body1="rope_86" body2="rope_87" />
+    <exclude body1="rope_87" body2="rope_88" />
+    <exclude body1="rope_88" body2="rope_89" />
+    <exclude body1="rope_89" body2="rope_90" />
+    <exclude body1="rope_90" body2="rope_91" />
+    <exclude body1="rope_91" body2="rope_92" />
+    <exclude body1="rope_92" body2="rope_93" />
+    <exclude body1="rope_93" body2="rope_94" />
+    <exclude body1="rope_94" body2="rope_95" />
+    <exclude body1="rope_95" body2="rope_96" />
+    <exclude body1="rope_96" body2="rope_97" />
+    <exclude body1="rope_97" body2="rope_98" />
+    <exclude body1="rope_98" body2="rope_99" />
+    <exclude body1="rope_99" body2="rope_100" />
+    <exclude body1="rope_100" body2="rope_101" />
+    <exclude body1="rope_101" body2="rope_102" />
+    <exclude body1="rope_102" body2="rope_103" />
+    <exclude body1="rope_103" body2="rope_104" />
+    <exclude body1="rope_104" body2="rope_105" />
+    <exclude body1="rope_105" body2="rope_106" />
+    <exclude body1="rope_106" body2="rope_107" />
+    <exclude body1="rope_107" body2="rope_108" />
+    <exclude body1="rope_108" body2="rope_109" />
+    <exclude body1="rope_109" body2="rope_110" />
+    <exclude body1="rope_110" body2="rope_111" />
+    <exclude body1="rope_111" body2="rope_112" />
+    <exclude body1="rope_112" body2="rope_113" />
+    <exclude body1="rope_113" body2="rope_114" />
+    <exclude body1="rope_114" body2="rope_115" />
+    <exclude body1="rope_115" body2="rope_116" />
+    <exclude body1="rope_116" body2="rope_117" />
+    <exclude body1="rope_117" body2="rope_118" />
+    <exclude body1="rope_118" body2="rope_119" />
+  </contact>
+</mujoco>
